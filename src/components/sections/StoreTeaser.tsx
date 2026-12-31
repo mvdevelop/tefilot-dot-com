@@ -1,0 +1,8 @@
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { products } from '../../data/products';
+
+export function StoreTeaser() {
+  const featured = products.slice(0, 3);
+  return <section id="store-teaser" className="border-t border-[var(--border)] px-4 py-16 sm:px-6 lg:px-10 lg:py-20"><div className="site-container"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs uppercase tracking-[.3em] text-[var(--gold)]">Official Merch Store</p><h2 className="mt-3 font-serif text-4xl text-[var(--bone)]">Leve o ritual com você.</h2><p className="mt-3 max-w-lg text-sm text-[var(--muted)]">Peças oficiais para carregar o som de Tefilot além do palco.</p></div><Link to="/store" className="inline-flex min-h-11 items-center gap-2 text-sm uppercase tracking-widest text-[var(--gold)] hover:text-[var(--bone)]">Conhecer a Store <ArrowUpRight size={16} /></Link></div><div className="mt-8 grid gap-4 sm:grid-cols-3">{featured.map((product) => <Link key={product.id} to="/store" className="group overflow-hidden border border-[var(--border)] bg-[var(--surface)]"><div className="aspect-[4/3] overflow-hidden"><img src={product.imagem} alt={product.nome} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div><div className="p-4"><p className="text-xs uppercase tracking-widest text-[var(--muted)]">{product.subtitulo}</p><h3 className="mt-2 font-serif text-xl text-[var(--bone)] group-hover:text-[var(--gold)]">{product.nome}</h3><p className="mt-3 text-[var(--gold)]">{product.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p></div></Link>)}</div></div></section>;
+}
