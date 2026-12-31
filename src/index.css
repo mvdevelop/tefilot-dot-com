@@ -1,14 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
   --bg: #050505;
   --surface: #0a0908;
+  --surface-2: #14110d;
   --gold: #c6a15b;
   --gold-dark: #a9823f;
   --bone: #e8dfd0;
-  --muted: #a9a092;
-  font-family: 'Inter', sans-serif;
+  --muted: #a79b88;
+  --border: rgba(198, 161, 91, 0.22);
+  font-family: 'Roboto Mono', monospace;
   color: var(--bone);
   background: var(--bg);
   font-synthesis: none;
@@ -19,7 +21,15 @@
 html { scroll-behavior: smooth; background: var(--bg); }
 body { margin: 0; min-width: 320px; min-height: 100vh; padding-bottom: 72px; background: var(--bg); }
 button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--gold); color: var(--bg); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 999px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.text-white { color: var(--bone) !important; }
+.border-white\/10, .border-white\/15, .border-white\/20, .border-white\/30, .border-white\/40 { border-color: var(--border) !important; }
+.bg-white { background-color: var(--gold) !important; }
+.text-black { color: var(--bg) !important; }
 
 @keyframes disc-spin { to { transform: rotate(360deg); } }
 @keyframes background-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }

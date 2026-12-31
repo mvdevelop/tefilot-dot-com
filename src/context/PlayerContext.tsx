@@ -14,7 +14,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [volume, setVolumeState] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const currentTrack = tracks[index];
+  const currentTrack: Track = tracks[index] ?? tracks[0]!;
 
   useEffect(() => {
     const audio = new Audio(currentTrack.src);
