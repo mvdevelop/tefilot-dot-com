@@ -13,5 +13,10 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     host: 'localhost',
+    hmr: {
+      protocol: 'ws',
+      host: 'localhost',
+      port: 3000,
+    },
   },
 });

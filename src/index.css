@@ -10,6 +10,9 @@
   --bone: #e8dfd0;
   --muted: #a79b88;
   --border: rgba(198, 161, 91, 0.22);
+  --content-max: 1280px;
+  --gutter: 16px;
+  --section-space: 64px;
   font-family: 'Inter', sans-serif;
   color: var(--bone);
   background: var(--bg);
@@ -18,6 +21,8 @@
 }
 
 * { box-sizing: border-box; }
+.site-container { width: min(calc(100% - (var(--gutter) * 2)), var(--content-max)); margin-inline: auto; }
+.section-space { padding-block: var(--section-space); }
 html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; }
 body { margin: 0; min-width: 320px; min-height: 100vh; padding-bottom: 72px; background: var(--bg); overflow-x: hidden; }
 #root, main { width: 100%; max-width: 100%; overflow-x: clip; }
@@ -53,6 +58,16 @@ input[type='range']::-webkit-slider-thumb { width: 14px; height: 14px; margin-to
 input[type='range']::-moz-range-track { height: 4px; border-radius: 999px; background: var(--surface-2); }
 input[type='range']::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--gold); }
 input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid var(--gold); border-radius: 50%; background: var(--gold); }
+@media (max-width: 767px) {
+  .py-24 { padding-block: var(--section-space); }
+  .py-28 { padding-block: 72px; }
+}
+@media (min-width: 768px) {
+  :root { --gutter: 24px; --section-space: 80px; }
+}
+@media (min-width: 1280px) {
+  :root { --gutter: 40px; --section-space: 104px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .disc-running, .disc-loading, .background-zoom, .equalizer i { animation: none; }
