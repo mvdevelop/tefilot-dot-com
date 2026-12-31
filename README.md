@@ -1,109 +1,124 @@
+# TEFILOT תפילות — site oficial
 
-📊 Dashboard App
-Uma aplicação de dashboard moderna desenvolvida com React e Vite, projetada para oferecer uma experiência de gerenciamento de dados fluida e segura. O projeto utiliza uma arquitetura híbrida: json-server para prototipagem rápida e testes locais, e Supabase para persistência de dados em nuvem e autenticação.
+Landing page da banda cristã de metal TEFILOT, construída com React, Vite, TypeScript, Tailwind CSS v4, Swiper, React Toastify, React Router e Lucide React.
 
-🚀 Funcionalidades
-Autenticação Segura: Login e gestão de usuários via Supabase Auth.
+> Pelo vale, sem medo da morte.
 
-Gestão de Dados (CRUD): Visualização, criação, edição e exclusão de registros.
+## Stack
 
-Gráficos Interativos: Visualização de métricas e KPIs em tempo real.
+- React 19 + Vite 7
+- TypeScript / TSX
+- Tailwind CSS v4
+- React Router
+- Swiper
+- React Toastify
+- Lucide React
+- API nativa de áudio
 
-Interface Responsiva: Adaptável para dispositivos móveis, tablets e desktops.
+## Desenvolvimento
 
-Modo de Desenvolvimento: Backend local rápido com json-server.
-
-🛠️ Tecnologias Utilizadas
-Frontend
-React: Biblioteca principal para a interface.
-
-Vite: Tooling ultra-rápido para o desenvolvimento.
-
-Tailwind CSS / Styled Components: (Ajuste conforme sua escolha) para estilização.
-
-Recharts / Chart.js: Para a renderização dos gráficos.
-
-Backend & Database
-Supabase: Banco de dados PostgreSQL, Autenticação e Storage.
-
-JSON Server: Mock API para simulação de dados localmente.
-
-📋 Pré-requisitos
-Antes de começar, você precisará ter instalado em sua máquina:
-
-Node.js (versão 18 ou superior)
-
-NPM ou Yarn
-
-Uma conta no Supabase
-
-🔧 Instalação e Configuração
-Clone o repositório:
-
-Bash
-
-git clone https://github.com/mvdevelop/react-jsonserver-supabaseauth.git
-cd dashboard-app
-Instale as dependências:
-
-Bash
-
+```bash
 npm install
-Configure as Variáveis de Ambiente: Crie um arquivo .env na raiz do projeto e adicione suas chaves do Supabase:
+npm run dev -- --force
+```
 
-Snippet de código
+A aplicação abre em:
 
-VITE_SUPABASE_URL=sua_url_do_supabase
-VITE_SUPABASE_ANON_KEY=sua_chave_anon_do_supabase
-Prepare o Banco de Dados Local (JSON Server): Certifique-se de que o arquivo db.json existe na raiz. Ele será usado para os dados simulados.
+```text
+http://localhost:3000
+```
 
-🚀 Rodando a Aplicação
-Para rodar o projeto completo, você precisará iniciar o servidor mock e o servidor de desenvolvimento do React.
+## Validação
 
-1. Iniciar o JSON Server (Backend Local)
-Em um terminal separado, execute:
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run preview
+```
 
-Bash
+## Rotas
 
-npx json-server --watch db.json --port 3001
-2. Iniciar o React (Vite)
-No terminal principal, execute:
+- `/` — landing page
+- `/faixa/born-again`
+- `/faixa/mizmor-23`
+- `/faixa/the-call`
+- `/faixa/facing-the-giant`
+- `/faixa/lies`
+- `/faixa/kairos`
 
-Bash
+Rotas de faixa inválidas exibem uma página 404 temática.
 
-npm run dev
-Acesse: http://localhost:5173
+## Estrutura principal
 
-📁 Estrutura de Pastas
-Plaintext
-
+```text
 src/
-├── assets/        # Imagens e ícones
-├── components/    # Componentes reutilizáveis (Botões, Cards, etc)
-├── hooks/         # Custom Hooks para Supabase e Fetching
-├── pages/         # Páginas principais (Dashboard, Login, Settings)
-├── services/      # Configuração de API e Supabase Client
-├── utils/         # Funções utilitárias e formatadores
-└── App.jsx        # Componente raiz e rotas
-📝 Scripts Disponíveis
-npm run dev: Inicia o servidor de desenvolvimento do Vite.
+├── components/
+│   ├── layout/
+│   ├── player/
+│   └── sections/
+├── context/
+│   └── PlayerContext.tsx
+├── data/
+│   ├── site.ts
+│   └── tracks.ts
+├── pages/
+│   ├── Home.tsx
+│   └── TrackPage.tsx
+├── App.tsx
+└── index.css
+```
 
-npm run build: Cria a versão de produção na pasta dist.
+## Assets públicos
 
-npm run preview: Pré-visualiza localmente o build de produção.
+A capa usada pelo Hero, álbum, CD e compartilhamento social fica em:
 
-npm run server: (Opcional) Script customizado para rodar o json-server se configurado no package.json.
+```text
+public/ep-cover.png
+```
 
-🤝 Contribuição
-Faça um Fork do projeto.
+Os backgrounds ficam em:
 
-Crie uma Branch para sua feature (git checkout -b feature/nova-feature).
+```text
+public/img/tracks/
+```
 
-Comite suas mudanças (git commit -m 'Adicionando nova feature').
+Áudios esperados:
 
-Push para a Branch (git push origin feature/nova-feature).
+```text
+public/audio/01-born-again.mp3
+public/audio/02-mizmor-23.mp3
+public/audio/03-the-call.mp3
+public/audio/04-facing-the-giant.mp3
+public/audio/05-lies.mp3
+public/audio/06-kairos.mp3
+```
 
-Abra um Pull Request.
+Atualmente existem os arquivos 01, 02 e 06. Os arquivos 03, 04 e 05 ainda são placeholders de caminho; a interface exibe um toast quando eles não estão disponíveis.
 
-📄 Licença
-Este projeto está sob a licença MIT. Consulte o arquivo LICENSE para mais detalhes.
+O ícone final da aplicação deve ser colocado em `public/img/`. Após o arquivo ser fornecido, ele pode ser referenciado no `index.html` como favicon.
+
+## Funcionalidades
+
+- player global com um único elemento de áudio;
+- play/pause, anterior, próxima, progresso, volume e mute;
+- CD giratório com pausa preservando a posição;
+- background por faixa com zoom durante reprodução;
+- tracklist e Swiper integrados ao mesmo player;
+- páginas individuais com letras e SEO dinâmico;
+- cópia de letra com toast;
+- newsletter local em `localStorage`;
+- menu mobile com bloqueio de scroll;
+- paleta preta, dourado envelhecido e osso;
+- suporte a `prefers-reduced-motion`.
+
+## Placeholders / TODO
+
+- links oficiais de Instagram, YouTube e Spotify;
+- e-mail oficial de contato;
+- API definitiva da newsletter;
+- informações verificadas sobre integrantes e trajetória;
+- três arquivos MP3 restantes;
+- favicon final.
+
+Não há backend, autenticação ou banco de dados neste escopo.
