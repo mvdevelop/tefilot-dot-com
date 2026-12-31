@@ -3,7 +3,7 @@ export const site = {
   hebraico: 'תפילות',
   tagline: 'Pelo vale, sem medo da morte.',
   descricao: 'Banda cristã de metal atravessando o vale com fé acima do medo.',
-  email: 'TODO: contato@tefilot.com',
+  email: 'contato@tefilot.com',
   links: {
     instagram: '#TODO-instagram',
     youtube: '#TODO-youtube',

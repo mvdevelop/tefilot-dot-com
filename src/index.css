@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -10,7 +10,7 @@
   --bone: #e8dfd0;
   --muted: #a79b88;
   --border: rgba(198, 161, 91, 0.22);
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Inter', sans-serif;
   color: var(--bone);
   background: var(--bg);
   font-synthesis: none;
@@ -18,8 +18,14 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg); }
-body { margin: 0; min-width: 320px; min-height: 100vh; padding-bottom: 72px; background: var(--bg); }
+html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; }
+body { margin: 0; min-width: 320px; min-height: 100vh; padding-bottom: 72px; background: var(--bg); overflow-x: hidden; }
+#root, main { width: 100%; max-width: 100%; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+input, button { max-width: 100%; }
+h1, h2, h3, p, a { overflow-wrap: anywhere; }
+.swiper { width: 100%; max-width: 100%; overflow: hidden !important; }
+.swiper-wrapper { min-width: 0; }
 button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: var(--gold); color: var(--bg); }
 ::-webkit-scrollbar { width: 10px; }
@@ -41,6 +47,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .equalizer i { display: block; width: 3px; height: 60%; background: currentColor; animation: equalizer .7s ease-in-out infinite; }
 .equalizer i:nth-child(2) { animation-delay: .15s; }
 .equalizer i:nth-child(3) { animation-delay: .3s; }
+input[type='range'] { accent-color: var(--gold); }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--surface-2); }
+input[type='range']::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5px; border: 2px solid var(--gold); border-radius: 50%; background: var(--gold); appearance: none; }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 999px; background: var(--surface-2); }
+input[type='range']::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--gold); }
+input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid var(--gold); border-radius: 50%; background: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .disc-running, .disc-loading, .background-zoom, .equalizer i { animation: none; }
