@@ -1,17 +1,7 @@
-import React from 'react';
-import LoginSignup from './LoginSignup';
+import { Footer } from '../components/layout/Footer';
+import { Navbar } from '../components/layout/Navbar';
+import { site } from '../data/site';
 
-const Home: React.FC = () => {
-  const handleAuthSuccess = () => {
-    // Redirect or update state after successful auth
-    window.location.href = '/';
-  };
-
-  return (
-    <div className="h-screen">
-      <LoginSignup onAuthSuccess={handleAuthSuccess} />
-    </div>
-  );
-};
-
-export default Home;
+export default function Home() {
+  return <><Navbar /><main id="inicio" className="min-h-screen"><section className="flex min-h-screen items-center px-5 pt-16"><div className="mx-auto w-full max-w-7xl"><p className="text-xs uppercase tracking-[0.35em] text-white/60">Banda cristã de metal</p><h1 className="mt-5 max-w-3xl font-serif text-5xl leading-none tracking-[0.04em] sm:text-7xl lg:text-8xl">{site.nome}</h1><p lang="he" className="mt-4 text-2xl text-white/60">{site.hebraico} · ORAÇÕES</p><p className="mt-10 max-w-xl text-2xl text-white/80">{site.tagline}</p><p className="mt-5 max-w-lg leading-relaxed text-white/55">Uma jornada de fé, fogo e renascimento através do metal cristão.</p><a href="#ep" className="mt-9 inline-block border border-white/40 px-6 py-3 text-sm uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Ouvir o EP</a></div></section><section id="ep" className="border-t border-white/10 px-5 py-24"><div className="mx-auto max-w-7xl"><p className="text-xs uppercase tracking-[0.3em] text-white/50">Em preparação</p><h2 className="mt-4 font-serif text-4xl">O EP está sendo construído</h2><p className="mt-5 max-w-xl text-white/60">O player, as faixas e a experiência visual serão implementados nas próximas etapas.</p></div></section></main><Footer /></>;
+}
