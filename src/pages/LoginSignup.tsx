@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiRequest } from '../services/api';
 import './styles/LoginSignup.css';
 
 interface LoginSignupProps {
@@ -52,31 +53,15 @@ const LoginSignup: React.FC<LoginSignupProps> = ({ onAuthSuccess }) => {
 
     try {
       if (isLogin) {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (signInError) {
-          // Mask internal error details — don't leak Supabase internals
-          setError('Falha no login. Verifique suas credenciais.');
-        } else {
-          onAuthSuccess?.();
-        }
+        const users = await apiRequest<Array<{ id: string; name: string; email: string; password: string }>>(`/users?email=${encodeURIComponent(email)}`);
+        const user = users[0];
+        if (!user || user.password !== password) throw new Error('Falha no login. Verifique suas credenciais.');
+        onAuthSuccess?.();
       } else {
-        const { error: signUpError } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              name: nome || undefined, // Only send if provided
-            },
-          },
-        });
-        if (signUpError) {
-          setError('Falha no cadastro. Tente novamente.');
-        } else {
-          onAuthSuccess?.();
-        }
+        const existing = await apiRequest<Array<{ id: string }>>(`/users?email=${encodeURIComponent(email)}`);
+        if (existing.length) throw new Error('Este e-mail já está cadastrado.');
+        await apiRequest('/users', { method: 'POST', body: JSON.stringify({ name: nome.trim(), email, password }) });
+        onAuthSuccess?.();
       }
     } catch {
       // Generic error — never expose stack traces to users

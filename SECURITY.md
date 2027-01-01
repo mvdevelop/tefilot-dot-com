@@ -2,7 +2,7 @@
 
 ## ⚠️ CRÍTICO: Credenciais expostas no histórico Git
 
-As credenciais do Supabase foram commitadas historicamente em `commit 3493115` e removidas em `commit 727844d`. Elas **ainda estão recuperáveis** via `git log --all`.
+O projeto atualmente utiliza apenas a API local de desenvolvimento baseada em `json-server`. Nunca coloque credenciais ou senhas reais no repositório.
 
 ### Ações imediatas (pendente):
 
