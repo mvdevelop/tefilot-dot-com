@@ -38,9 +38,10 @@ const Content: React.FC = () => {
   }, []);
 
   // Remove hardcoded localhost — use environment variable instead
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   useEffect(() => {
+    if (!API_BASE_URL) return;
     const controller = new AbortController();
 
     fetch(`${API_BASE_URL}/religions`, { signal: controller.signal })

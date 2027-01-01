@@ -3,7 +3,7 @@ import { FaRegUser } from 'react-icons/fa';
 import './styles/Header.css';
 
 // Use environment variable instead of hardcoded localhost
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 interface User {
   id: string;
@@ -15,6 +15,7 @@ const Header: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!API_BASE_URL) return;
     const controller = new AbortController();
 
     fetch(`${API_BASE_URL}/users`, { signal: controller.signal })
