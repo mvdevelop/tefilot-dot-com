@@ -13,7 +13,7 @@ export function AboutSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">A banda</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-[var(--gold)]">A proposta</p>
             <h2 className="mt-5 max-w-md font-serif text-4xl leading-tight text-white sm:text-6xl">Orações em meio ao fogo.</h2>
           </div>
           <div>

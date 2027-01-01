@@ -2,7 +2,7 @@ export const site = {
   nome: 'TEFILOT',
   hebraico: 'תפילות',
   tagline: 'Pelo vale, sem medo da morte.',
-  descricao: 'Banda cristã de metal atravessando o vale com fé acima do medo.',
+  descricao: 'Projeto autoral de metal cristão tomando forma entre fé, peso e oração.',
   email: 'contato@tefilot.com',
   links: {
     instagram: '#TODO-instagram',
