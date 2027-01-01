@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, Instagram, Mail, Music2, Send, Youtube } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, Music2, Radio, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { toast } from 'react-toastify';
 import { site } from '../../data/site';
@@ -64,7 +64,7 @@ export function ContactSection() {
             <p className="text-xs uppercase tracking-[0.3em] text-white/45">Contato</p>
             <h3 className="mt-4 font-serif text-3xl text-white">Fale com a banda</h3>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-white/70"><Mail size={18} className="text-[var(--gold)]" /><a href={`mailto:${site.email}`} className="hover:text-[var(--gold)]">{site.email}</a><button onClick={copyEmail} aria-label="Copiar e-mail" className="text-white/45 hover:text-white"><Copy size={16} /></button></div>
-            <div className="mt-12"><p className="text-xs uppercase tracking-[0.3em] text-white/45">Siga a jornada</p><div className="mt-5 flex flex-wrap gap-3"><a href={site.links.instagram} aria-label="Instagram" className="inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 text-sm text-white/70 hover:border-[var(--gold)] hover:text-[var(--gold)]"><Instagram size={17} /> Instagram</a><a href={site.links.youtube} aria-label="YouTube" className="inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 text-sm text-white/70 hover:border-[var(--gold)] hover:text-[var(--gold)]"><Youtube size={17} /> YouTube</a><a href={site.links.spotify} aria-label="Spotify" className="inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 text-sm text-white/70 hover:border-[var(--gold)] hover:text-[var(--gold)]"><Music2 size={17} /> Spotify</a></div></div>
+            <div className="mt-12"><p className="text-xs uppercase tracking-[0.3em] text-white/45">Siga a jornada</p><div className="mt-5 flex flex-wrap gap-3"><a href={site.links.instagram} aria-label="Instagram" className="inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 text-sm text-white/70 hover:border-[var(--gold)] hover:text-[var(--gold)]"><Radio size={17} /> Instagram</a><a href={site.links.youtube} aria-label="YouTube" className="inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 text-sm text-white/70 hover:border-[var(--gold)] hover:text-[var(--gold)]"><Radio size={17} /> YouTube</a><a href={site.links.spotify} aria-label="Spotify" className="inline-flex min-h-11 items-center gap-2 border border-white/15 px-4 text-sm text-white/70 hover:border-[var(--gold)] hover:text-[var(--gold)]"><Music2 size={17} /> Spotify</a></div></div>
             <a href="#inicio" className="mt-12 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-[var(--gold)] hover:text-white">Voltar ao início <ArrowUpRight size={16} /></a>
           </aside>
         </div>

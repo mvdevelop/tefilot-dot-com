@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import supabase from '../supabaseClient';
-
 interface Religion {
   id: string;
   img: string;
@@ -8,34 +6,9 @@ interface Religion {
 }
 
 const Content: React.FC = () => {
-  // Supabase data fetched from 'religions' table (used for future features)
-  const [error, setError] = useState<string | null>(null);
+  const [error] = useState<string | null>(null);
   const [religions, setReligions] = useState<Religion[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchData() {
-      try {
-        const { error: supabaseError } = await supabase
-          .from('religions')
-          .select('*');
-
-        if (supabaseError) {
-          setError('Falha ao carregar dados.');
-        }
-      } catch {
-        setError('Erro inesperado ao carregar dados.');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchData();
-
-    return () => controller.abort();
-  }, []);
+  const [loading, setLoading] = useState<boolean>(false);
 
   // Remove hardcoded localhost — use environment variable instead
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
